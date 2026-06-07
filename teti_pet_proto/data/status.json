@@ -1,0 +1,20 @@
+{
+  "state": "working",
+  "task": "prototype teti pet",
+  "tokens": {
+    "used": 1840,
+    "limit": 8000
+  },
+  "weather": {
+    "kind": "rain",
+    "temp_c": 18
+  },
+  "time": {
+    "phase": "dusk"
+  },
+  "rate_limit": {
+    "active": false,
+    "reset_in": 0
+  },
+  "hunger": 82
+}
