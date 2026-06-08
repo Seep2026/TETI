@@ -42,7 +42,7 @@ Config.scene = {
   floor_y = 156,
   pet = {
     x = 136,
-    y = 119,
+    y = 116,
     scale = 1,
   },
   bowl = {
@@ -63,14 +63,32 @@ Config.pet = {
   expression_speed = 5.5,
   blink_min = 2.2,
   blink_max = 4.5,
+  look_min = 1.8,
+  look_max = 5.0,
   low_hunger_speed = 0.62,
   critical_hunger_speed = 0.36,
   body = {
     outline = 3,
-    fill = 16,
-    fill_tired = 7,
-    blush = 15,
+    shell = 7,
+    shell_shadow = 6,
+    shell_warm = 16,
+    shell_tired = 5,
+    screen = 2,
+    screen_sleep = 1,
+    screen_glow = 12,
+    face = 11,
+    face_dim = 7,
+    face_tired = 10,
     accent = 12,
+    indicator = 15,
+    w = 50,
+    h = 42,
+    radius = 6,
+    screen_w = 34,
+    screen_h = 22,
+    screen_radius = 4,
+    foot_w = 8,
+    foot_h = 8,
   },
 }
 
@@ -110,6 +128,14 @@ Config.hunger = {
 
 Config.sky = {
   cloud_speed = 3.0,
+  desk_glow = {
+    x = 86,
+    y = 104,
+    w = 118,
+    h = 22,
+    warm = 10,
+    hot = 16,
+  },
   phases = {
     dawn = {
       top = 14,
@@ -181,21 +207,21 @@ Config.speech = {
   max_chars_per_line = 23,
   lines = {
     idle = {
-      "hmm... tiny standby.",
+      "soft standby hum.",
       "i am keeping watch.",
       "desk weather: soft.",
       "tap the little screen?",
     },
     working = {
-      "typing with my whole soul.",
+      "processing quietly.",
       "build sparks detected.",
       "i can hear the tokens.",
-      "small paws, big diff.",
+      "screen focus mode.",
     },
     sleeping = {
       "zzz... cached dreams...",
       "wake me when it compiles.",
-      "low power cuddle mode.",
+      "low power glow.",
     },
     rate_limited = {
       "bonk. ceiling reached.",
@@ -206,7 +232,7 @@ Config.speech = {
     low_hunger = {
       "snack queue is empty...",
       "my bowl is looking thin.",
-      "motion budget: sleepy.",
+      "battery feels snack-shaped.",
     },
     after_recovery = {
       "and we are back!",

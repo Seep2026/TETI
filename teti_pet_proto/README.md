@@ -2,7 +2,9 @@
 
 `teti_pet_proto` is a first Usagi Engine experiment for a living desktop pet layer for Teti.
 
-It is not a web dashboard. The runtime reads local JSON files from `data/`, drives a small state tree, and renders a workbench companion with mood, hunger, weather, speech bubbles, a clickable monitor log, and rate-limit recovery effects.
+It is not a web dashboard. The runtime reads local JSON files from `data/`, drives a small state tree, and renders a box-shaped desktop companion with a screen face, mood, hunger, weather, speech bubbles, a clickable monitor log, and rate-limit recovery effects.
+
+The pet is intentionally simple: rounded shell, inner screen, four short feet, pixel eyes, and a tiny status light. Most of the life comes from small timing changes, screen expression, weight shifts, and external status changes.
 
 ## Run
 

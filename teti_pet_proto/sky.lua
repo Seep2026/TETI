@@ -74,6 +74,7 @@ end
 function Sky.draw(root, _dt)
   local c = Config.color
   local phase = Config.sky.phases[root.time.phase] or Config.sky.phases.day
+  local glow = Config.sky.desk_glow
 
   gfx.clear(phase.top)
   gfx.rect_fill(0, 44, Config.screen.w, 44, phase.mid)
@@ -88,6 +89,12 @@ function Sky.draw(root, _dt)
     end
   else
     draw_cloud(root.sky.clouds[1].x, root.sky.clouds[1].y, c.dark_blue)
+  end
+
+  if root.time.phase == "night" or root.main == "sleeping" then
+    gfx.rect_fill(glow.x - 12, glow.y + 8, glow.w + 24, glow.h - 6, glow.warm)
+    gfx.rect_fill(glow.x, glow.y, glow.w, glow.h, glow.hot)
+    gfx.rect_fill(glow.x + 10, glow.y + 5, glow.w - 20, glow.h - 5, phase.horizon)
   end
 
   gfx.rect_fill(0, Config.scene.desk_y, Config.screen.w, Config.screen.h - Config.scene.desk_y, c.brown)
