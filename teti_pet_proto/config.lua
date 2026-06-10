@@ -37,29 +37,44 @@ Config.bridge = {
   history_path = "history.json",
 }
 
+Config.view = {
+  pet_only = true,
+  pet_only_bg = Config.color.dark_blue,
+  pet_only_x = 160,
+  pet_only_y = 144,
+}
+
 Config.scene = {
   desk_y = 126,
   floor_y = 156,
   pet = {
     x = 136,
-    y = 116,
+    y = 134,
     scale = 1,
   },
+  table = {
+    x = 78,
+    y = 134,
+    w = 190,
+    h = 12,
+    leg_h = 24,
+  },
   bowl = {
-    x = 64,
-    y = 135,
+    x = 88,
+    y = 121,
     w = 38,
     h = 16,
   },
   monitor = {
-    x = 216,
-    y = 82,
+    x = 212,
+    y = 104,
     w = 48,
     h = 36,
   },
 }
 
 Config.pet = {
+  sprite_scale = 1,
   expression_speed = 5.5,
   blink_min = 2.2,
   blink_max = 4.5,
@@ -67,28 +82,167 @@ Config.pet = {
   look_max = 5.0,
   low_hunger_speed = 0.62,
   critical_hunger_speed = 0.36,
+  motion = {
+    idle_bob_px = 2,
+    idle_sway_px = 1,
+    idle_shadow_squash = 2,
+    working_bob_px = 1,
+    working_lean_px = 2,
+    sleeping_bob_px = 1,
+    rate_limited_jitter_px = 1,
+  },
   body = {
-    outline = 3,
-    shell = 7,
-    shell_shadow = 6,
-    shell_warm = 16,
-    shell_tired = 5,
-    screen = 2,
-    screen_sleep = 1,
-    screen_glow = 12,
-    face = 11,
-    face_dim = 7,
-    face_tired = 10,
-    accent = 12,
-    indicator = 15,
-    w = 50,
-    h = 42,
-    radius = 6,
-    screen_w = 34,
-    screen_h = 22,
-    screen_radius = 4,
-    foot_w = 8,
-    foot_h = 8,
+    outline = 5,
+    shell = 10,
+    shell_highlight = 16,
+    shell_shadow = 5,
+    shell_dark = 3,
+    shell_warm = 10,
+    shell_tired = 7,
+    screen_frame = 5,
+    screen_bezel = 10,
+    screen = 5,
+    screen_sleep = 5,
+    screen_glow = 16,
+    face = 3,
+    face_dim = 5,
+    face_tired = 3,
+    accent = 11,
+    indicator = 11,
+    w = 64,
+    h = 58,
+    radius = 7,
+    screen_w = 42,
+    screen_h = 33,
+    screen_radius = 3,
+    side_w = 7,
+    side_h = 17,
+    foot_w = 9,
+    foot_h = 14,
+  },
+}
+
+Config.face = {
+  color = 3,
+  eye_dx = 8,
+  eye_y_ratio = 0.36,
+  mouth_y_ratio = 0.70,
+  presets = {
+    neutral = {
+      eyes = "square",
+      nose = "triplet",
+      brows = {
+        { x = -8, y = -11, len = 6, dy = 0 },
+        { x = 8, y = -11, len = 6, dy = 0 },
+      },
+      look = true,
+    },
+    calm = {
+      eyes = "closed",
+      nose = "short",
+      brows = {
+        { x = -8, y = -12, len = 5, dy = 0 },
+        { x = 8, y = -12, len = 5, dy = 0 },
+      },
+    },
+    happy = {
+      eyes = "happy",
+      nose = "round",
+      brows = {
+        { x = -8, y = -12, len = 6, dy = -1 },
+        { x = 8, y = -12, len = 6, dy = 1 },
+      },
+    },
+    mad = {
+      eyes = "square",
+      nose = "bridge",
+      brows = {
+        { x = -8, y = -12, len = 7, dy = 2 },
+        { x = 8, y = -10, len = 7, dy = -2 },
+      },
+    },
+    curious = {
+      eyes = "small",
+      nose = "dot",
+      brows = {
+        { x = -9, y = -13, len = 6, dy = -1 },
+        { x = 8, y = -11, len = 5, dy = 0 },
+      },
+      look = true,
+    },
+    worried = {
+      eyes = "small",
+      nose = "short",
+      brows = {
+        { x = -8, y = -10, len = 6, dy = 2 },
+        { x = 8, y = -8, len = 6, dy = -2 },
+      },
+    },
+    excited = {
+      eyes = "highlight",
+      nose = "round",
+      brows = {
+        { x = -8, y = -13, len = 6, dy = 0 },
+        { x = 8, y = -13, len = 6, dy = 0 },
+      },
+    },
+    sad = {
+      eyes = "low",
+      nose = "short",
+      brows = {
+        { x = -8, y = -9, len = 6, dy = 1 },
+        { x = 8, y = -8, len = 6, dy = -1 },
+      },
+    },
+    wink = {
+      eyes = "wink",
+      nose = "dot",
+      brows = {
+        { x = -8, y = -12, len = 5, dy = 0 },
+        { x = 8, y = -11, len = 5, dy = -1 },
+      },
+      look = true,
+    },
+    smirk = {
+      eyes = "asym",
+      nose = "triplet",
+      brows = {
+        { x = -8, y = -11, len = 6, dy = 0 },
+        { x = 8, y = -12, len = 6, dy = -1 },
+      },
+      look = true,
+    },
+    surprise = {
+      eyes = "vertical",
+      nose = "dot",
+      brows = {
+        { x = -8, y = -14, len = 4, dy = -1 },
+        { x = 8, y = -14, len = 4, dy = 1 },
+      },
+    },
+    focus = {
+      eyes = "squint",
+      nose = "bridge",
+      brows = {
+        { x = -8, y = -12, len = 7, dy = 0 },
+        { x = 8, y = -12, len = 7, dy = 0 },
+      },
+    },
+  },
+  state_map = {
+    idle = "idle",
+    working = "focused",
+    sleeping = "sleeping",
+    rate_limited = "rate_limited",
+    low_hunger = "sad",
+  },
+  aliases = {
+    idle = "neutral",
+    blink = "calm",
+    focused = "focus",
+    sleeping = "calm",
+    rate_limited = "worried",
+    recovered = "happy",
   },
 }
 
@@ -261,19 +415,21 @@ Config.effects = {
 }
 
 Config.hud = {
-  x = 8,
-  y = 8,
-  w = 112,
-  bar_w = 42,
+  x = 9,
+  y = 10,
+  w = 92,
+  bar_w = 28,
   color = 8,
   dim = 7,
   bg = 2,
+  corner_x = 9,
+  corner_y = 164,
 }
 
 Config.log_panel = {
   max_entries = 6,
-  x = 198,
-  y = 28,
+  x = 195,
+  y = 42,
   w = 112,
   h = 86,
   paper = 16,

@@ -98,6 +98,13 @@ local function normalize_weather(value, fallback)
   return fallback or "sun"
 end
 
+local function valid_face(value)
+  if type(value) ~= "string" then
+    return false
+  end
+  return Config.face.presets[value] ~= nil or Config.face.aliases[value] ~= nil
+end
+
 local function emit(root, name, payload)
   payload = payload or {}
   payload.name = name
@@ -131,6 +138,8 @@ function State.new()
       lightning_flash = 0,
     },
     hunger = Config.hunger.initial,
+    face_preset = nil,
+    face_flash = nil,
     rate_limit = {
       active = false,
       reset_in = 0,
@@ -191,6 +200,10 @@ function State.set_main_state(root, state_name, reason)
   root.state_time = 0
 
   if from == "rate_limited" and state_name ~= "rate_limited" then
+    root.face_flash = {
+      preset = "recovered",
+      until_time = root.elapsed + 2.0,
+    }
     emit(root, "rate_limit_recovered", {
       from = from,
       to = state_name,
@@ -248,6 +261,11 @@ function State.apply_status(root, status)
 
   if status.hunger ~= nil then
     root.hunger = clamp(as_number(status.hunger, root.hunger), 0, Config.hunger.max)
+  end
+
+  root.face_preset = nil
+  if valid_face(status.face) then
+    root.face_preset = status.face
   end
 
   local desired = normalize_state(status.state, root.fallback_state)
@@ -310,6 +328,10 @@ end
 function State.update(root, dt)
   root.elapsed = root.elapsed + dt
   root.state_time = root.state_time + dt
+
+  if root.face_flash and root.elapsed >= root.face_flash.until_time then
+    root.face_flash = nil
+  end
 
   root.hunger = clamp(root.hunger - Config.hunger.decay_per_sec * dt, 0, Config.hunger.max)
   root.action_speed = State.action_speed_for(root)

@@ -3,10 +3,12 @@ local State = require("state")
 local Bridge = require("bridge")
 local Sky = require("sky")
 local Weather = require("weather")
+local Scene = require("scene")
 local Pet = require("pet")
 local Hud = require("hud")
 local Effects = require("effects")
 local LogPanel = require("log_panel")
+local UiBubbles = require("ui_bubbles")
 
 function _config()
   return {
@@ -29,6 +31,7 @@ function _init()
   World = State.new()
   Sky.init(World)
   Weather.init(World)
+  Scene.init(World)
   Effects.init(World)
   Pet.init(World)
   LogPanel.init(World)
@@ -47,6 +50,7 @@ function _update(dt)
   State.update(World, dt)
   Sky.update(World, dt)
   Weather.update(World, dt)
+  Scene.update(World, dt)
   Effects.update(World, dt)
   Pet.update(World, dt)
   LogPanel.update(World, dt)
@@ -55,12 +59,19 @@ end
 
 function _draw(dt)
   ensure_world()
+
+  if Config.view.pet_only then
+    gfx.clear(Config.view.pet_only_bg)
+    Pet.draw_only(World, dt)
+    return
+  end
+
   Sky.draw(World, dt)
   Weather.draw(World, dt)
-  LogPanel.draw_monitor(World, dt)
+  Scene.draw(World, dt)
   Pet.draw(World, dt)
   Effects.draw(World, dt)
-  Pet.draw_speech(World, dt)
+  UiBubbles.draw(World, Config.scene.pet.x, Config.scene.pet.y)
   LogPanel.draw_panel(World, dt)
   Hud.draw(World, dt)
 end

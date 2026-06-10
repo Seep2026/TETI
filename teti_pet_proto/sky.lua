@@ -97,13 +97,6 @@ function Sky.draw(root, _dt)
     gfx.rect_fill(glow.x + 10, glow.y + 5, glow.w - 20, glow.h - 5, phase.horizon)
   end
 
-  gfx.rect_fill(0, Config.scene.desk_y, Config.screen.w, Config.screen.h - Config.scene.desk_y, c.brown)
-  gfx.rect_fill(0, Config.scene.desk_y, Config.screen.w, 3, c.orange)
-  gfx.rect_fill(0, Config.scene.floor_y, Config.screen.w, 24, c.dark_purple)
-
-  for x = 0, Config.screen.w, 24 do
-    gfx.line(x, Config.scene.floor_y, x + 16, Config.screen.h, c.dark_blue)
-  end
 end
 
 return Sky

@@ -44,37 +44,6 @@ function LogPanel.update(root, _dt)
   end
 end
 
-function LogPanel.draw_monitor(root, _dt)
-  local c = Config.color
-  local m = Config.scene.monitor
-  local screen_color = c.dark_blue
-
-  if root.main == "working" then
-    screen_color = math.sin(root.elapsed * 8) > 0 and c.dark_green or c.dark_blue
-  elseif root.main == "rate_limited" then
-    screen_color = c.red
-  elseif root.main == "sleeping" then
-    screen_color = c.black
-  end
-
-  gfx.rect_fill(m.x + 3, m.y + 4, m.w, m.h, c.dark_gray)
-  gfx.rect_fill(m.x, m.y, m.w, m.h, c.dark_purple)
-  gfx.rect_fill(m.x + 4, m.y + 4, m.w - 8, m.h - 8, screen_color)
-
-  for i = 1, 3 do
-    local y = m.y + 8 + i * 6
-    local line_w = 10 + i * 6
-    gfx.line(m.x + 9, y, m.x + 9 + line_w, y, c.light_gray)
-  end
-
-  if root.ui.monitor_hover then
-    gfx.rect(m.x - 2, m.y - 2, m.w + 4, m.h + 4, c.yellow)
-  end
-
-  gfx.rect_fill(m.x + 19, m.y + m.h, 10, 9, c.dark_purple)
-  gfx.rect_fill(m.x + 9, m.y + m.h + 9, 30, 5, c.dark_purple)
-end
-
 function LogPanel.draw_panel(root, _dt)
   if not root.ui.log_open then
     return
